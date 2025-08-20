@@ -1,0 +1,19 @@
+<h2 class="mb-3">Login</h2>
+
+<form (ngSubmit)="onLogin()" #loginForm="ngForm" style="max-width: 420px;">
+  <div class="mb-3">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" class="form-control" [(ngModel)]="model.email" required />
+  </div>
+
+  <div class="mb-3">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" class="form-control" [(ngModel)]="model.password" required />
+  </div>
+
+  <button class="btn btn-primary" type="submit" [disabled]="loginForm.invalid">Log In</button>
+
+  <div class="alert alert-danger mt-3" [class.d-none]="!loginError" [class.d-block]="loginError">
+    User credentials do not match
+  </div>
+</form>
