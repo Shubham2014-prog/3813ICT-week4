@@ -1,4 +1,4 @@
-<h2 class="mb-3">Profile Page</h2>
+<!-- <h2 class="mb-3">Profile Page</h2>
 
 <div class="card" style="max-width: 420px;">
   <img class="card-img-top" src="https://picsum.photos/800/400" alt="Profile image placeholder">
@@ -6,4 +6,30 @@
     <h5 class="card-title">Demo User</h5>
     <p class="card-text">This is your profile area.</p>
   </div>
-</div>
+</div> -->
+<!-- src/app/profile/profile.html -->
+<h2 class="mb-3">Profile Page</h2>
+
+<form (ngSubmit)="save()" style="max-width: 520px;">
+  <div class="mb-3">
+    <label class="form-label" for="username">Username</label>
+    <input id="username" name="username" class="form-control" [(ngModel)]="model.username" required />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="birthdate">Birthdate</label>
+    <input id="birthdate" name="birthdate" type="date" class="form-control" [(ngModel)]="model.birthdate" required />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="age">Age</label>
+    <input id="age" name="age" type="number" class="form-control" [(ngModel)]="model.age" required />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="email">Email</label>
+    <input id="email" name="email" type="email" class="form-control" [(ngModel)]="model.email" required />
+  </div>
+
+  <button class="btn btn-success" type="submit">Save</button>
+</form>
